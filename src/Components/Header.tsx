@@ -1,0 +1,342 @@
+import { useState } from 'react'
+import Cart from '@/Pages/Cart'
+import {
+  Dialog,
+  DialogPanel,
+  Disclosure,
+  DisclosureButton,
+  DisclosurePanel,
+  Popover,
+  PopoverButton,
+  PopoverGroup,
+  PopoverPanel,
+} from '@headlessui/react'
+import {
+  Bars3Icon,
+  XMarkIcon,
+} from '@heroicons/react/24/outline'
+import { ChevronDownIcon } from '@heroicons/react/20/solid'
+import { Search, ShoppingBasket, ShoppingCart, UserRound } from 'lucide-react'
+import { Link } from 'react-router-dom'
+
+
+
+
+export default function Header() {
+
+
+  // Mobile Nav Open and close state
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+
+  // Cart Open and Close State
+  const [open, setOpen] = useState(false)
+
+
+
+  const products = [
+
+    { name: 'New Arrivals', href: '/products', icon: "https://static.vecteezy.com/system/resources/previews/019/902/241/non_2x/sticker-banner-template-with-new-arrival-design-new-arrival-red-sticker-icon-new-arrival-sticker-flat-vector.jpg" },
+    { name: 'Laptops', href: '/products', icon: "https://media.istockphoto.com/id/1485075537/vector/simple-computer-laptop-isolated-vector-illustration.jpg?s=612x612&w=0&k=20&c=arPfD6ixTwUr8LDXzAKf1FRYPjZSYkdLodenRzhm0dc=" },
+    { name: 'Smart Watches', href: '/products', icon: "https://media.istockphoto.com/id/474448312/vector/smart-watch-isolated-with-icons-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=_DhvPUEedotC_iIuXCzAENUV_e3WSY4q8KE_weL0I2M=" },
+    { name: 'Kitchen Appliances', href: '/products', icon: "https://media.istockphoto.com/id/1403870044/vector/group-of-household-appliances-with-red-gift-ribbon-and-bow-refrigerator-microwave-tv-washing.jpg?s=612x612&w=0&k=20&c=FzrF-cHFx6oIpwYuT1PvGjCjhFTIUID4Nv8-_ZzhqYo=" },
+    { name: 'Washing Machines', href: '/products', icon: "https://img.freepik.com/premium-vector/illustration-washing-machine-with-piece-bread-middle_895122-1501.jpg" },
+    { name: 'Televisions', href: '/products', icon: "https://media.istockphoto.com/id/1395191574/photo/black-led-tv-television-screen-blank-isolated.jpg?s=612x612&w=0&k=20&c=ps14JZJh0ebkINcbQyHFsR1J5EC7ozkj_WO7Fh_9IOI=" },
+    { name: 'Personal Care', href: '/products', icon: "https://img.freepik.com/free-photo/flat-lay-natural-self-care-products-composition_23-2148990019.jpg" },
+    { name: 'Mobiles', href: '/products', icon: "https://www.bigcmobiles.com/media/catalog/product/cache/6f935541fc7266f00577560114fa3a98/s/t/starlight_1.jpg" },
+
+  ]
+
+
+  return (
+
+
+    <>
+
+      <header className="bg-white">
+
+        <nav aria-label="Global" className="mx-auto flex max-w-7xl items-center justify-between p-3 lg:px-8">
+
+
+          <div className="flex lg:flex-1">
+            <a href="#" className="-m-1.5 p-1.5">
+              <span className="sr-only">Your Company</span>
+              <img
+                alt=""
+                src="https://oxygendigitalshop.com/dist/logo-new-2023-pZE.jpg"
+                loading='lazy'
+                className="h-16  w-auto"
+              />
+            </a>
+          </div>
+
+
+          <div className="flex lg:hidden">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
+            >
+              <span className="sr-only">Open main menu</span>
+              <Bars3Icon aria-hidden="true" className="size-6" />
+            </button>
+          </div>
+
+
+          <PopoverGroup className="hidden lg:flex lg:gap-x-12">
+
+
+            <Link to={'/'} className="text-sm/6 font-semibold text-gray-900">
+              Home
+            </Link>
+
+            <Popover className="relative">
+
+              <PopoverButton className="flex items-center gap-x-1 text-sm/6 font-semibold text-gray-900 border-none">
+                All Categories
+                <ChevronDownIcon aria-hidden="true" className="size-5 flex-none text-gray-400" />
+              </PopoverButton>
+
+              <PopoverPanel
+                transition
+                className="absolute -left-[22rem] top-full z-10 mt-3 w-screen max-w-5xl overflow-hidden rounded-xl bg-white  shadow-lg   ring-gray-900/5 transition data-[closed]:translate-y-1 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150 data-[enter]:ease-out data-[leave]:ease-in"
+              >
+                <div className="p-4  grid grid-cols-4">
+
+                  {products.map((item) => (
+
+                    <div
+                      key={item.name}
+                      className="group relative flex items-center gap-x-6 rounded-lg p-4 text-sm/6 hover:bg-gray-50"
+                    >
+
+                      <div className='flex items-center justify-center gap-5'>
+
+                        <div className="flex size-12 flex-none items-center justify-center  group-hover:bg-white">
+                          <img loading='lazy' src={item.icon} className="size-12 text-gray-600 group-hover:text-indigo-600" />
+                        </div>
+
+                        <div className="flex-auto">
+                          <Link to={item.href} className="block font-semibold text-gray-900">
+                            {item.name}
+                            <span className="absolute inset-0" />
+                          </Link>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  ))}
+
+
+                </div>
+
+
+              </PopoverPanel>
+            </Popover>
+
+
+
+            <a href="#" className="text-sm/6 font-semibold text-gray-900">
+              Marketplace
+            </a>
+
+            <a href="#" className="text-sm/6 font-semibold text-gray-900">
+              Company
+            </a>
+
+
+          </PopoverGroup>
+
+
+          <div className="hidden lg:flex lg:flex-1 lg:justify-end items-center">
+
+            <a href="#" className="text-sm/6 font-semibold text-gray-900 me-7">
+
+              <Search size={22} />
+
+            </a>
+
+            <a href="#" className="text-sm/6 font-semibold text-gray-900 me-7" onClick={() => { setOpen(true) }} >
+
+              <ShoppingCart size={22} />
+
+            </a>
+
+
+            <a href="#" className="text-sm/6 font-semibold text-gray-900 me-7">
+
+
+              <ShoppingBasket size={22} />
+
+
+            </a>
+
+            <a href="#" className="text-sm/6 font-semibold text-gray-900">
+
+              <UserRound size={22} />
+
+            </a>
+
+          </div>
+
+
+        </nav>
+
+
+        {/* Mobile menu */}
+        <Dialog open={mobileMenuOpen} onClose={setMobileMenuOpen} className="lg:hidden">
+          <div className="fixed inset-0 z-10" />
+          <DialogPanel className="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+            <div className="flex items-center justify-between">
+
+
+              <a href="#" className="-m-1.5 p-1.5">
+                <span className="sr-only">Your Company</span>
+                <img
+                  alt=""
+                  src="/LOGO-01.png"
+                  className="h-8 w-auto"
+                />
+              </a>
+
+
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="-m-2.5 rounded-md p-2.5 text-gray-700"
+              >
+                <span className="sr-only">Close menu</span>
+                <XMarkIcon aria-hidden="true" className="size-6" />
+              </button>
+
+
+            </div>
+
+            <div className="mt-6 flow-root">
+
+              <div className="-my-6 divide-y divide-gray-500/10">
+                <div className="space-y-2 py-6">
+
+
+                  <Disclosure as="div" className="-mx-3">
+
+
+                    <DisclosureButton className="group flex w-full items-center justify-between rounded-lg py-2 pl-3 pr-3.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">
+                      All Categories
+                      <ChevronDownIcon aria-hidden="true" className="size-5 flex-none group-data-[open]:rotate-180" />
+                    </DisclosureButton>
+
+
+                    <DisclosurePanel className="mt-2 space-y-2">
+                      {[...products].map((item) => (
+
+                        <div className='flex items-center justify-start pt-1'>
+
+                          <DisclosureButton
+                            key={item.name}
+                            as="a"
+                            href={item.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="block rounded-lg py-2 pl-6 pr-3 text-sm/7 font-semibold text-gray-900 hover:bg-gray-50"
+                          >
+                            {item.name}
+                          </DisclosureButton>
+
+                          <img src={item.icon} alt="logo" className='size-8' />
+
+                        </div>
+                      ))}
+                    </DisclosurePanel>
+
+
+                  </Disclosure>
+
+                  <a
+                    href="#"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                  >
+                    Features
+                  </a>
+
+                  <a
+                    href="#"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                  >
+                    Marketplace
+                  </a>
+
+
+                  <a
+                    href="#"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
+                  >
+                    Company
+                  </a>
+
+
+                </div>
+
+
+                <div className="py-6 grid gird-cols-4 gap-y-5">
+
+
+                  <a href="#" className="text-sm/6 font-semibold text-gray-900 me-7 flex" onClick={() => setMobileMenuOpen(false)}>
+
+                    Search<Search size={22} />
+
+                  </a>
+
+                  <a href="#" className="text-sm/6 font-semibold text-gray-900 me-7 flex" onClick={() => { setMobileMenuOpen(false), setOpen(true) }}>
+
+                    Cart <ShoppingCart size={22} />
+
+                  </a>
+
+
+                  <a href="#" className="text-sm/6 font-semibold text-gray-900 me-7 flex" onClick={() => setMobileMenuOpen(false)}>
+
+
+                    Orders <ShoppingBasket size={22} />
+
+
+                  </a>
+
+                  <a href="#" className="text-sm/6 font-semibold text-gray-900 flex" onClick={() => setMobileMenuOpen(false)}>
+
+                    Login <UserRound size={22} />
+
+                  </a>
+                </div>
+              </div>
+            </div>
+          </DialogPanel>
+        </Dialog>
+
+
+        <Cart open={open} setOpen={setOpen} />
+
+      </header>
+
+    </>
+
+
+
+
+
+
+
+
+  )
+
+
+
+
+
+
+}
