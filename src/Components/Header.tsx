@@ -63,7 +63,7 @@ export default function Header() {
               <span className="sr-only">Your Company</span>
               <img
                 alt=""
-                src="https://oxygendigitalshop.com/dist/logo-new-2023-pZE.jpg"
+                src="/Nav-Logo.png"
                 loading='lazy'
                 className="h-16  w-auto"
               />
@@ -199,7 +199,7 @@ export default function Header() {
                 <span className="sr-only">Your Company</span>
                 <img
                   alt=""
-                  src="/LOGO-01.png"
+                  src="/Nav-Logo.png"
                   className="h-8 w-auto"
                 />
               </a>
