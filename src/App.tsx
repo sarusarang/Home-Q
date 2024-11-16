@@ -8,6 +8,8 @@ import "aos/dist/aos.css";
 const Landing = lazy(() => import("./Pages/Landing"))
 const Header = lazy(() => import("./Components/Header"))
 const Footer = lazy(() => import("./Components/Footer"))
+const SingleProduct = lazy(() => import("./Pages/SingleProduct"))
+const FilterPage = lazy(() => import("./Pages/FilterPage"))
 
 function App() {
 
@@ -34,6 +36,10 @@ function App() {
         <Routes>
 
           <Route path="/" element={<Landing />} />
+
+          <Route path="/pro" element={<SingleProduct />} />
+
+          <Route path="/filter" element={<FilterPage />} />
 
 
         </Routes>

@@ -1,6 +1,7 @@
 import Carousel from "react-multi-carousel"
 import "react-multi-carousel/lib/styles.css"
 import BlurFade from "./ui/blur-fade"
+import { ShoppingCart } from "lucide-react"
 export default function TrendingProducts() {
 
 
@@ -108,7 +109,7 @@ export default function TrendingProducts() {
 
                             <div key={product.id} className="group relative max-w-90 sm:me-7 border p-3 hover:shadow-lg">
 
-                                <div className="relative aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-md bg-white lg:aspect-none group-hover:opacity-75 lg:h-[15rem]">
+                                <div className="relative aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-md bg-white lg:aspect-none group-hover:opacity-85 lg:h-[15rem]">
 
                                     <div className="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
                                         Trending Now
@@ -121,20 +122,22 @@ export default function TrendingProducts() {
                                         src={product.imageSrc}
                                         className="w-auto h-auto"
                                     />
-                                </div>
 
+
+                                </div>
 
 
                                 <div className="mt-4 flex flex-col justify-between">
 
                                     <div>
+
                                         <h3 className="text-sm text-gray-700 text-center">
-                                            <a href={product.href}>
-                                                <span aria-hidden="true" className="absolute inset-0" />
+                                            
+                                               
                                                 {product.name}
-                                            </a>
+                                           
                                         </h3>
-                                        {/* <p className="mt-1 text-sm text-gray-500">{product.color}</p> */}
+                                        
                                     </div>
 
 
@@ -147,7 +150,7 @@ export default function TrendingProducts() {
 
                                     <div className="w-full flex items-center justify-center">
 
-                                        <button>Add to Cart</button>
+                                        <button type="button" className="bg-black text-white font-medium w-full p-1 flex justify-center items-center cursor-pointer">Add to Cart <ShoppingCart size={16} className="ms-2" /></button>
 
                                     </div>
 
@@ -163,7 +166,7 @@ export default function TrendingProducts() {
 
                 </BlurFade>
 
-            </section>
+            </section >
 
 
 

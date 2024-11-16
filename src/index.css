@@ -61,3 +61,36 @@ html{
   cursor: pointer;
   /* color when hovering over the thumb */
 }
+
+
+
+
+.badge-shimmer {
+  position: absolute;
+  top: 0.5rem; /* Tailwind `top-2` equivalent */
+  left: 0.5rem; /* Tailwind `left-2` equivalent */
+  background: linear-gradient(
+      to right,
+      rgba(255, 0, 0, 0.8) 0%,
+      rgba(241, 23, 23, 0.641) 50%,
+      rgba(255, 0, 0, 0.8) 100%
+  );
+  color: rgb(255, 255, 255);
+  font-size: 0.75rem; /* Tailwind `text-xs` equivalent */
+  font-weight: bold; /* Tailwind `font-bold` equivalent */
+  padding: 0.25rem 0.5rem; /* Tailwind `px-2 py-1` equivalent */
+  border-radius: 0.25rem; /* Tailwind `rounded` equivalent */
+  overflow: hidden;
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Keyframes for shimmer effect */
+@keyframes shimmer {
+  0% {
+      background-position: 200% 0;
+  }
+  100% {
+      background-position: -200% 0;
+  }
+}

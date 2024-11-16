@@ -36,14 +36,14 @@ export default function Header() {
 
   const products = [
 
-    { name: 'New Arrivals', href: '/products', icon: "https://static.vecteezy.com/system/resources/previews/019/902/241/non_2x/sticker-banner-template-with-new-arrival-design-new-arrival-red-sticker-icon-new-arrival-sticker-flat-vector.jpg" },
-    { name: 'Laptops', href: '/products', icon: "https://media.istockphoto.com/id/1485075537/vector/simple-computer-laptop-isolated-vector-illustration.jpg?s=612x612&w=0&k=20&c=arPfD6ixTwUr8LDXzAKf1FRYPjZSYkdLodenRzhm0dc=" },
-    { name: 'Smart Watches', href: '/products', icon: "https://media.istockphoto.com/id/474448312/vector/smart-watch-isolated-with-icons-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=_DhvPUEedotC_iIuXCzAENUV_e3WSY4q8KE_weL0I2M=" },
-    { name: 'Kitchen Appliances', href: '/products', icon: "https://media.istockphoto.com/id/1403870044/vector/group-of-household-appliances-with-red-gift-ribbon-and-bow-refrigerator-microwave-tv-washing.jpg?s=612x612&w=0&k=20&c=FzrF-cHFx6oIpwYuT1PvGjCjhFTIUID4Nv8-_ZzhqYo=" },
-    { name: 'Washing Machines', href: '/products', icon: "https://img.freepik.com/premium-vector/illustration-washing-machine-with-piece-bread-middle_895122-1501.jpg" },
-    { name: 'Televisions', href: '/products', icon: "https://media.istockphoto.com/id/1395191574/photo/black-led-tv-television-screen-blank-isolated.jpg?s=612x612&w=0&k=20&c=ps14JZJh0ebkINcbQyHFsR1J5EC7ozkj_WO7Fh_9IOI=" },
-    { name: 'Personal Care', href: '/products', icon: "https://img.freepik.com/free-photo/flat-lay-natural-self-care-products-composition_23-2148990019.jpg" },
-    { name: 'Mobiles', href: '/products', icon: "https://www.bigcmobiles.com/media/catalog/product/cache/6f935541fc7266f00577560114fa3a98/s/t/starlight_1.jpg" },
+    { name: 'New Arrivals', href: '/filter', icon: "https://static.vecteezy.com/system/resources/previews/019/902/241/non_2x/sticker-banner-template-with-new-arrival-design-new-arrival-red-sticker-icon-new-arrival-sticker-flat-vector.jpg" },
+    { name: 'Laptops', href: '/filter', icon: "https://media.istockphoto.com/id/1485075537/vector/simple-computer-laptop-isolated-vector-illustration.jpg?s=612x612&w=0&k=20&c=arPfD6ixTwUr8LDXzAKf1FRYPjZSYkdLodenRzhm0dc=" },
+    { name: 'Smart Watches', href: '/filter', icon: "https://media.istockphoto.com/id/474448312/vector/smart-watch-isolated-with-icons-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=_DhvPUEedotC_iIuXCzAENUV_e3WSY4q8KE_weL0I2M=" },
+    { name: 'Kitchen Appliances', href: '/filter', icon: "https://media.istockphoto.com/id/1403870044/vector/group-of-household-appliances-with-red-gift-ribbon-and-bow-refrigerator-microwave-tv-washing.jpg?s=612x612&w=0&k=20&c=FzrF-cHFx6oIpwYuT1PvGjCjhFTIUID4Nv8-_ZzhqYo=" },
+    { name: 'Washing Machines', href: '/filter', icon: "https://img.freepik.com/premium-vector/illustration-washing-machine-with-piece-bread-middle_895122-1501.jpg" },
+    { name: 'Televisions', href: '/filter', icon: "https://media.istockphoto.com/id/1395191574/photo/black-led-tv-television-screen-blank-isolated.jpg?s=612x612&w=0&k=20&c=ps14JZJh0ebkINcbQyHFsR1J5EC7ozkj_WO7Fh_9IOI=" },
+    { name: 'Personal Care', href: '/filter', icon: "https://img.freepik.com/free-photo/flat-lay-natural-self-care-products-composition_23-2148990019.jpg" },
+    { name: 'Mobiles', href: '/filter', icon: "https://www.bigcmobiles.com/media/catalog/product/cache/6f935541fc7266f00577560114fa3a98/s/t/starlight_1.jpg" },
 
   ]
 
@@ -159,11 +159,13 @@ export default function Header() {
 
             </a>
 
-            <a href="#" className="text-sm/6 font-semibold text-gray-900 me-7" onClick={() => { setOpen(true) }} >
-
+            <a href="#" className="relative text-sm/6 font-semibold text-gray-900 me-7" onClick={() => { setOpen(true) }}>
               <ShoppingCart size={22} />
-
+              <span className="absolute -top-3 -right-3 bg-transparent text-black text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
+                {2} 
+              </span>
             </a>
+
 
 
             <a href="#" className="text-sm/6 font-semibold text-gray-900 me-7">

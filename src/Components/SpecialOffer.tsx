@@ -1,6 +1,7 @@
 import Carousel from "react-multi-carousel"
 import "react-multi-carousel/lib/styles.css"
 import BlurFade from "./ui/blur-fade"
+import { ShoppingCart } from "lucide-react"
 
 export default function SpecialOffer() {
 
@@ -110,8 +111,10 @@ export default function SpecialOffer() {
 
                                 <div className="relative aspect-h-1 aspect-w-1 w-full overflow-hidden rounded-md bg-white lg:aspect-none group-hover:opacity-75 lg:h-[15rem]">
 
-                                    <div className="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
-                                        66% OFF
+                                    <div className="relative">
+                                        <div className="absolute top-2 left-2 bg-red-600 text-white text-xs font-bold w-12 h-12 rounded-full flex items-center justify-center text-center">
+                                            66% OFF
+                                        </div>
                                     </div>
 
 
@@ -147,7 +150,7 @@ export default function SpecialOffer() {
 
                                     <div className="w-full flex items-center justify-center">
 
-                                        <button>Add to Cart</button>
+                                        <button type="button" className="bg-black text-white font-medium w-full p-1 flex justify-center items-center cursor-pointer">Add to Cart <ShoppingCart size={16} className="ms-2" /></button>
 
                                     </div>
 
