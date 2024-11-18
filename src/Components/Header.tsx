@@ -59,15 +59,15 @@ export default function Header() {
 
 
           <div className="flex lg:flex-1">
-            <a href="#" className="-m-1.5 p-1.5">
+            <Link to={'/'} className="-m-1.5 p-1.5">
               <span className="sr-only">Your Company</span>
               <img
                 alt=""
                 src="/Nav-Logo.png"
                 loading='lazy'
-                className="h-16  w-auto"
+                className="h-12  w-auto"
               />
-            </a>
+            </Link>
           </div>
 
 
@@ -139,13 +139,13 @@ export default function Header() {
 
 
 
-            <a href="#" className="text-sm/6 font-semibold text-gray-900">
+            <Link to={'/'} className="text-sm/6 font-semibold text-gray-900">
               Marketplace
-            </a>
+            </Link>
 
-            <a href="#" className="text-sm/6 font-semibold text-gray-900">
+            <Link to={'/'} className="text-sm/6 font-semibold text-gray-900">
               Company
-            </a>
+            </Link>
 
 
           </PopoverGroup>
@@ -153,34 +153,34 @@ export default function Header() {
 
           <div className="hidden lg:flex lg:flex-1 lg:justify-end items-center">
 
-            <a href="#" className="text-sm/6 font-semibold text-gray-900 me-7">
+            <Link to={'/'} className="text-sm/6 font-semibold text-gray-900 me-7">
 
               <Search size={22} />
 
-            </a>
+            </Link>
 
-            <a href="#" className="relative text-sm/6 font-semibold text-gray-900 me-7" onClick={() => { setOpen(true) }}>
+            <Link to={'/'} className="relative text-sm/6 font-semibold text-gray-900 me-7" onClick={() => { setOpen(true) }}>
               <ShoppingCart size={22} />
               <span className="absolute -top-3 -right-3 bg-transparent text-black text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
                 {2} 
               </span>
-            </a>
+            </Link>
 
 
 
-            <a href="#" className="text-sm/6 font-semibold text-gray-900 me-7">
+            <Link to={'/'} className="text-sm/6 font-semibold text-gray-900 me-7">
 
 
               <ShoppingBasket size={22} />
 
 
-            </a>
+            </Link>
 
-            <a href="#" className="text-sm/6 font-semibold text-gray-900">
+            <Link to={'/'} className="text-sm/6 font-semibold text-gray-900">
 
               <UserRound size={22} />
 
-            </a>
+            </Link>
 
           </div>
 
@@ -195,14 +195,14 @@ export default function Header() {
             <div className="flex items-center justify-between">
 
 
-              <a href="#" className="-m-1.5 p-1.5">
+              <Link to={'/'} className="-m-1.5 p-1.5">
                 <span className="sr-only">Your Company</span>
                 <img
                   alt=""
                   src="/Nav-Logo.png"
                   className="h-8 w-auto"
                 />
-              </a>
+              </Link>
 
 
               <button
@@ -240,11 +240,14 @@ export default function Header() {
                           <DisclosureButton
                             key={item.name}
                             as="a"
-                            href={item.href}
-                            onClick={() => setMobileMenuOpen(false)}
+                           
                             className="block rounded-lg py-2 pl-6 pr-3 text-sm/7 font-semibold text-gray-900 hover:bg-gray-50"
                           >
+
+                            <Link to={item.href}  onClick={() => setMobileMenuOpen(false)}>
                             {item.name}
+                            </Link>
+                          
                           </DisclosureButton>
 
                           <img src={item.icon} alt="logo" className='size-8' />
@@ -256,30 +259,30 @@ export default function Header() {
 
                   </Disclosure>
 
-                  <a
-                    href="#"
+                  <Link
+                   to={'/'}
                     onClick={() => setMobileMenuOpen(false)}
                     className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
                   >
                     Features
-                  </a>
+                  </Link>
 
-                  <a
-                    href="#"
+                  <Link
+                    to={'/'}
                     onClick={() => setMobileMenuOpen(false)}
                     className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
                   >
                     Marketplace
-                  </a>
+                  </Link>
 
 
-                  <a
-                    href="#"
+                  <Link
+                    to={'/'}
                     onClick={() => setMobileMenuOpen(false)}
                     className="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50"
                   >
                     Company
-                  </a>
+                  </Link>
 
 
                 </div>
@@ -288,32 +291,34 @@ export default function Header() {
                 <div className="py-6 grid gird-cols-4 gap-y-5">
 
 
-                  <a href="#" className="text-sm/6 font-semibold text-gray-900 me-7 flex" onClick={() => setMobileMenuOpen(false)}>
+                  <Link to={'/'} className="text-sm/6 font-semibold text-gray-900 me-7 flex" onClick={() => setMobileMenuOpen(false)}>
 
                     Search<Search size={22} />
 
-                  </a>
+                  </Link>
 
-                  <a href="#" className="text-sm/6 font-semibold text-gray-900 me-7 flex" onClick={() => { setMobileMenuOpen(false), setOpen(true) }}>
+                  <Link to={'/'} className="text-sm/6 font-semibold text-gray-900 me-7 flex" onClick={() => { setMobileMenuOpen(false), setOpen(true) }}>
 
                     Cart <ShoppingCart size={22} />
 
-                  </a>
+                  </Link>
 
 
-                  <a href="#" className="text-sm/6 font-semibold text-gray-900 me-7 flex" onClick={() => setMobileMenuOpen(false)}>
+                  <Link to={'/'} className="text-sm/6 font-semibold text-gray-900 me-7 flex" onClick={() => setMobileMenuOpen(false)}>
 
 
                     Orders <ShoppingBasket size={22} />
 
 
-                  </a>
+                  </Link>
 
-                  <a href="#" className="text-sm/6 font-semibold text-gray-900 flex" onClick={() => setMobileMenuOpen(false)}>
+                  <Link to={'/'} className="text-sm/6 font-semibold text-gray-900 flex" onClick={() => setMobileMenuOpen(false)}>
 
                     Login <UserRound size={22} />
 
-                  </a>
+                  </Link>
+
+
                 </div>
               </div>
             </div>
