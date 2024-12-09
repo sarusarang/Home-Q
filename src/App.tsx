@@ -10,6 +10,8 @@ const Header = lazy(() => import("./Components/Header"))
 const Footer = lazy(() => import("./Components/Footer"))
 const SingleProduct = lazy(() => import("./Pages/SingleProduct"))
 const FilterPage = lazy(() => import("./Pages/FilterPage"))
+const Privacy = lazy(() => import("./Pages/Privacy"))
+const Terms = lazy(() => import("./Pages/Terms"))
 
 function App() {
 
@@ -41,6 +43,9 @@ function App() {
 
           <Route path="/filter" element={<FilterPage />} />
 
+          <Route path="/privacypolicy" element={<Privacy />} />
+
+          <Route path="/termsconditions" element={<Terms />} />
 
         </Routes>
 

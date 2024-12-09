@@ -134,7 +134,7 @@ export default function Footer() {
 
           <div className="flex sm:flex-row flex-col items-center gap-x-6 text-gray-400 mt-3 sm:mt-0">
 
-            <Link to={'/termscondition'}>
+            <Link to={'/termsconditions'}>
 
               <p className="text-gray-600 font-medium hover:text-red-500">Terms & Conditions</p>
 
