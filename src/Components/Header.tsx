@@ -59,15 +59,19 @@ export default function Header() {
 
 
           <div className="flex lg:flex-1">
+
+
             <Link to={'/'} className="-m-1.5 p-1.5">
               <span className="sr-only">Your Company</span>
               <img
-                alt=""
-                src="/Nav-Logo.png"
+                alt="nav-logo"
+                src="/homeqlogo.png"
                 loading='lazy'
-                className="h-12  w-auto"
+                className="sm:h-16 h-10 w-auto  sm:w-auto"
               />
             </Link>
+
+
           </div>
 
 
@@ -198,8 +202,9 @@ export default function Header() {
               <Link to={'/'} className="-m-1.5 p-1.5">
                 <span className="sr-only">Your Company</span>
                 <img
-                  alt=""
-                  src="/Nav-Logo.png"
+                  alt="logo"
+                  src="/homeqlogo.png"
+                  loading='lazy'
                   className="h-8 w-auto"
                 />
               </Link>
