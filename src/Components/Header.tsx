@@ -103,7 +103,7 @@ export default function Header() {
 
               <PopoverPanel
                 transition
-                className="absolute -left-[22rem] top-full z-10 mt-3 w-screen max-w-5xl overflow-hidden rounded-xl bg-white  shadow-lg   ring-gray-900/5 transition data-[closed]:translate-y-1 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150 data-[enter]:ease-out data-[leave]:ease-in"
+                className="absolute -left-[22rem] top-full z-30 mt-3 w-screen max-w-5xl overflow-hidden rounded-xl bg-white  shadow-lg   ring-gray-900/5 transition data-[closed]:translate-y-1 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150 data-[enter]:ease-out data-[leave]:ease-in"
               >
                 <div className="p-4  grid grid-cols-4">
 
@@ -139,16 +139,17 @@ export default function Header() {
 
 
               </PopoverPanel>
+
             </Popover>
 
 
 
-            <Link to={'/'} className="text-sm/6 font-semibold text-gray-900">
-              Marketplace
+            <Link to={'/aboutus'} className="text-sm/6 font-semibold text-gray-900">
+              About Us
             </Link>
 
-            <Link to={'/'} className="text-sm/6 font-semibold text-gray-900">
-              Company
+            <Link to={'/contactus'} className="text-sm/6 font-semibold text-gray-900">
+              Contact Us
             </Link>
 
 

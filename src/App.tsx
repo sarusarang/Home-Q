@@ -13,6 +13,8 @@ const FilterPage = lazy(() => import("./Pages/FilterPage"))
 const Privacy = lazy(() => import("./Pages/Privacy"))
 const Terms = lazy(() => import("./Pages/Terms"))
 const Refund = lazy(() => import("./Pages/Refund"))
+const ContactUs = lazy(() => import("./Pages/ContactUs"))
+const AboutUs = lazy(() => import("./Pages/AboutUs"))
 
 function App() {
 
@@ -31,8 +33,6 @@ function App() {
 
       <Header />
 
-
-
       <Suspense fallback={<div></div>}>
 
 
@@ -49,6 +49,10 @@ function App() {
           <Route path="/termsconditions" element={<Terms />} />
 
           <Route path="/refundpolicy" element={<Refund/>} />
+
+          <Route path="/contactus" element={<ContactUs/>} />
+
+          <Route path="/aboutus" element={<AboutUs/>} />
 
         </Routes>
 
