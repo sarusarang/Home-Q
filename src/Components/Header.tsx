@@ -42,8 +42,10 @@ export default function Header() {
     { name: 'Kitchen Appliances', href: '/filter', icon: "https://media.istockphoto.com/id/1403870044/vector/group-of-household-appliances-with-red-gift-ribbon-and-bow-refrigerator-microwave-tv-washing.jpg?s=612x612&w=0&k=20&c=FzrF-cHFx6oIpwYuT1PvGjCjhFTIUID4Nv8-_ZzhqYo=" },
     { name: 'Washing Machines', href: '/filter', icon: "https://img.freepik.com/premium-vector/illustration-washing-machine-with-piece-bread-middle_895122-1501.jpg" },
     { name: 'Televisions', href: '/filter', icon: "https://media.istockphoto.com/id/1395191574/photo/black-led-tv-television-screen-blank-isolated.jpg?s=612x612&w=0&k=20&c=ps14JZJh0ebkINcbQyHFsR1J5EC7ozkj_WO7Fh_9IOI=" },
-    { name: 'Personal Care', href: '/filter', icon: "https://img.freepik.com/free-photo/flat-lay-natural-self-care-products-composition_23-2148990019.jpg" },
+    { name: 'Home Appliences', href: '/filter', icon: "https://media.istockphoto.com/id/1211554164/photo/3d-render-of-home-appliances-collection-set.jpg?s=612x612&w=0&k=20&c=blm3IyPyZo5ElWLOjI-hFMG-NrKQ0G76JpWGyNttF8s=" },
     { name: 'Mobiles', href: '/filter', icon: "https://www.bigcmobiles.com/media/catalog/product/cache/6f935541fc7266f00577560114fa3a98/s/t/starlight_1.jpg" },
+    { name: 'Refrigerator', href: '/filter', icon: "https://media.istockphoto.com/id/842160124/photo/refrigerator-with-fruits-and-vegetables.jpg?s=612x612&w=0&k=20&c=j0W4TPOevBpp3mS6_X2FHV1uWVl3fcfdGAt2X3l8XzE=" },
+    { name: 'Air Conditioner', href: '/filter', icon: "https://www.hdbfs.com/sites/default/files/2022-04/Blog-Banner-Beat-The-Summer-Heat-With-The-Top-ACs-7_1.jpg" },
 
   ]
 
