@@ -46,6 +46,8 @@ export default function Header() {
     { name: 'Mobiles', href: '/filter', icon: "https://www.bigcmobiles.com/media/catalog/product/cache/6f935541fc7266f00577560114fa3a98/s/t/starlight_1.jpg" },
     { name: 'Refrigerator', href: '/filter', icon: "https://media.istockphoto.com/id/842160124/photo/refrigerator-with-fruits-and-vegetables.jpg?s=612x612&w=0&k=20&c=j0W4TPOevBpp3mS6_X2FHV1uWVl3fcfdGAt2X3l8XzE=" },
     { name: 'Air Conditioner', href: '/filter', icon: "https://www.hdbfs.com/sites/default/files/2022-04/Blog-Banner-Beat-The-Summer-Heat-With-The-Top-ACs-7_1.jpg" },
+    { name: 'Tablets', href: '/filter', icon: "https://www.jiomart.com/images/product/original/492573487/lenovo-tab-k10-26-16-cm-10-3-inch-tablet-4-gb-ram-64-gb-abyss-blue-tb-x6c6x-digital-o492573487-p590910745-0-202111270119.jpeg?im=Resize=(420,420)" },
+    { name: 'Printer & Scanners', href: '/filter', icon: "https://5.imimg.com/data5/SELLER/Default/2022/4/RP/ZN/OS/137370792/epson-workforce-wf-2830-all-in-one-wireless-color-printer-with-scanner-copier-and-fax.jpg" },
 
   ]
 
@@ -105,7 +107,7 @@ export default function Header() {
 
               <PopoverPanel
                 transition
-                className="absolute -left-[22rem] top-full z-30 mt-3 w-screen max-w-5xl overflow-hidden rounded-xl bg-white  shadow-lg   ring-gray-900/5 transition data-[closed]:translate-y-1 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150 data-[enter]:ease-out data-[leave]:ease-in"
+                className="absolute -left-[21rem] top-full z-30 mt-4 w-screen max-w-5xl overflow-hidden rounded-xl bg-white  shadow-lg   ring-gray-900/5 transition data-[closed]:translate-y-1 data-[closed]:opacity-0 data-[enter]:duration-200 data-[leave]:duration-150 data-[enter]:ease-out data-[leave]:ease-in"
               >
                 <div className="p-4  grid grid-cols-4">
 
@@ -160,7 +162,7 @@ export default function Header() {
 
           <div className="hidden lg:flex lg:flex-1 lg:justify-end items-center">
 
-            <Link to={'/'} className="text-sm/6 font-semibold text-gray-900 me-7">
+            <Link to={'/search'} className="text-sm/6 font-semibold text-gray-900 me-7">
 
               <Search size={22} />
 

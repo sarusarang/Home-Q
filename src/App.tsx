@@ -15,6 +15,8 @@ const Terms = lazy(() => import("./Pages/Terms"))
 const Refund = lazy(() => import("./Pages/Refund"))
 const ContactUs = lazy(() => import("./Pages/ContactUs"))
 const AboutUs = lazy(() => import("./Pages/AboutUs"))
+const NotFound = lazy(() => import("./Pages/NotFound"))
+const Search = lazy(() => import("./Pages/SearchProducts"))
 
 function App() {
 
@@ -53,6 +55,10 @@ function App() {
           <Route path="/contactus" element={<ContactUs/>} />
 
           <Route path="/aboutus" element={<AboutUs/>} />
+
+          <Route path="/search" element={<Search/>} />
+
+          <Route path="*" element={<NotFound/>} />
 
         </Routes>
 
