@@ -301,7 +301,7 @@ export default function Header() {
                 <div className="py-6 grid gird-cols-4 gap-y-5">
 
 
-                  <Link to={'/'} className="text-sm/6 font-semibold text-gray-900 me-7 flex" onClick={() => setMobileMenuOpen(false)}>
+                  <Link to={'/search'} className="text-sm/6 font-semibold text-gray-900 me-7 flex" onClick={() => setMobileMenuOpen(false)}>
 
                     Search<Search size={22} />
 

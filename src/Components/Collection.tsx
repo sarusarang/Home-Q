@@ -77,6 +77,9 @@ export default function Collection() {
 
 
                     </div>
+
+
+
                 </BlurFade>
 
             </section >

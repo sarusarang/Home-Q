@@ -74,9 +74,9 @@ export default function SearchProducts() {
 
         <>
 
-            <main className="flex flex-col items-center justify-center pb-48 pt-8">
+            <main className="flex flex-col items-center justify-center pb-48 pt-8 p-3">
 
-                <h4 className="text-4xl font-bold text-gray-700 pb-5 italic">Search Your Product <i className="fa-solid fa-magnifying-glass fa-bounce"></i></h4>
+                <h4 className="text-3xl sm:text-4xl font-bold text-gray-700 pb-5 italic">Search Your Product <i className="fa-solid fa-magnifying-glass fa-bounce"></i></h4>
 
                 <div className="relative w-full sm:w-[80%] product_search_input">
 

@@ -15,10 +15,10 @@ export default function Brands() {
         { logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Panasonic_logo_%28Blue%29.svg/2560px-Panasonic_logo_%28Blue%29.svg.png" },
         { logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Dell_Logo.png/799px-Dell_Logo.png" },
         { logo: "https://i.pinimg.com/originals/3e/ee/99/3eee993678fd25954ec9399ab97efe19.png" },
-      
+
         { logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Motorola-logo-black-and-white.png/640px-Motorola-logo-black-and-white.png" },
 
-        
+
 
     ]
 

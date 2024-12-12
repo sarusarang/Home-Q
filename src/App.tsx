@@ -17,6 +17,7 @@ const ContactUs = lazy(() => import("./Pages/ContactUs"))
 const AboutUs = lazy(() => import("./Pages/AboutUs"))
 const NotFound = lazy(() => import("./Pages/NotFound"))
 const Search = lazy(() => import("./Pages/SearchProducts"))
+const MainLoader = lazy(() => import("./Components/MainLoader"))
 
 function App() {
 
@@ -35,7 +36,7 @@ function App() {
 
       <Header />
 
-      <Suspense fallback={<div></div>}>
+      <Suspense fallback={<MainLoader/>}>
 
 
         <Routes>
