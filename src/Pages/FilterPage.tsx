@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
     Dialog,
     DialogBackdrop,
@@ -9,45 +9,12 @@ import {
 } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import { FunnelIcon, MinusIcon, PlusIcon } from '@heroicons/react/20/solid'
-import { Link } from 'react-router-dom'
+import Filtertext from '@/Hooks/FilterText'
+import { Products } from '@/Hooks/Products'
+import MainLoader from '@/Components/MainLoader'
 
-const filters = [
-    {
-        id: 'color',
-        name: 'Color',
-        options: [
-            { value: 'white', label: 'White', checked: false },
-            { value: 'beige', label: 'Beige', checked: false },
-            { value: 'blue', label: 'Blue', checked: true },
-            { value: 'brown', label: 'Brown', checked: false },
-            { value: 'green', label: 'Green', checked: false },
-            { value: 'purple', label: 'Purple', checked: false },
-        ],
-    },
-    {
-        id: 'category',
-        name: 'Category',
-        options: [
-            { value: 'new-arrivals', label: 'New Arrivals', checked: false },
-            { value: 'sale', label: 'Sale', checked: false },
-            { value: 'travel', label: 'Travel', checked: true },
-            { value: 'organization', label: 'Organization', checked: false },
-            { value: 'accessories', label: 'Accessories', checked: false },
-        ],
-    },
-    {
-        id: 'size',
-        name: 'Size',
-        options: [
-            { value: '2l', label: '2L', checked: false },
-            { value: '6l', label: '6L', checked: false },
-            { value: '12l', label: '12L', checked: false },
-            { value: '18l', label: '18L', checked: false },
-            { value: '20l', label: '20L', checked: false },
-            { value: '40l', label: '40L', checked: true },
-        ],
-    },
-]
+
+
 
 
 
@@ -57,6 +24,87 @@ export default function FilterPage() {
 
 
     const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
+
+    // Filtered Products
+    const [ProductsData, SetProductsData] = useState([])
+
+    // Filter Text
+    const { FilterData, UpdateKey } = Filtertext()
+
+    // Product Datas
+    const { data, isError, isLoading, isSuccess } = Products()
+
+    console.log(data);
+
+
+    interface Option {
+        value: string;
+        label: string;
+    }
+
+
+    interface Section {
+        id: string;
+        name: string;
+        options: Option[];
+    }
+
+    interface Item {
+        category: string;
+
+    }
+
+
+
+    const filters: Section[] = [
+
+        {
+            id: 'category',
+            name: 'Category',
+            options: [
+                { value: 'new arrivals', label: 'New Arrivals' },
+                { value: 'Laptops', label: 'Laptops' },
+                { value: 'Smart Watches', label: 'Smart Watches' },
+                { value: 'Kitchen Appliances', label: 'Kitchen Appliances' },
+                { value: 'WASHING MACHINE', label: 'Washing Machines' },
+                { value: 'Tv', label: 'Televisions' },
+                { value: 'Home Appliances', label: 'Home Appliences' },
+                { value: 'Mobiles', label: 'Mobiles' },
+                { value: 'Refrigerator', label: 'Refrigerator' },
+                { value: 'AC', label: 'Air Conditioner' },
+                { value: 'Tablets', label: 'Tablets' },
+                { value: 'Printers & Scanners', label: 'Printer & Scanners' },
+            ],
+        },
+
+    ]
+
+
+
+    // filtering
+    useEffect(() => {
+
+        if (!data || isLoading || isError) return;
+
+
+        const lowerCaseFilterData = FilterData?.map(filter => filter.toUpperCase());
+
+        const filteredData = data.filter((item: Item) => {
+
+            const categoryMatch = lowerCaseFilterData?.length === 0 || lowerCaseFilterData?.includes(item.category.toUpperCase())
+
+            return categoryMatch
+
+        })
+
+        SetProductsData(filteredData)
+
+
+    }, [FilterData, isSuccess, data])
+
+
+
+
 
     return (
 
@@ -69,14 +117,17 @@ export default function FilterPage() {
 
 
                 <div>
+
                     {/* Mobile filter dialog */}
-                    <Dialog  open={mobileFiltersOpen} onClose={setMobileFiltersOpen} className="relative z-40 lg:hidden">
+                    <Dialog open={mobileFiltersOpen} onClose={setMobileFiltersOpen} className="relative z-40 lg:hidden">
+
                         <DialogBackdrop
                             transition
                             className="fixed inset-0 bg-black/25 transition-opacity duration-300 ease-linear data-[closed]:opacity-0"
                         />
 
                         <div className="fixed inset-0 z-40 flex">
+
                             <DialogPanel
                                 transition
                                 className="relative ml-auto flex size-full max-w-xs transform flex-col overflow-y-auto bg-white py-4 pb-12 shadow-xl transition duration-300 ease-in-out data-[closed]:translate-x-full"
@@ -115,7 +166,8 @@ export default function FilterPage() {
                                                         <div key={option.value} className="flex items-center">
                                                             <input
                                                                 defaultValue={option.value}
-                                                                defaultChecked={option.checked}
+                                                                onChange={(e) => { UpdateKey(e.target.value) }}
+                                                                checked={FilterData?.includes(option.value)}
                                                                 id={`filter-mobile-${section.id}-${optionIdx}`}
                                                                 name={`${section.id}[]`}
                                                                 type="checkbox"
@@ -135,14 +187,16 @@ export default function FilterPage() {
                                     ))}
                                 </form>
                             </DialogPanel>
+
                         </div>
+
                     </Dialog>
 
                     <main className="mx-auto w-full px-4 sm:px-6 lg:px-8">
 
                         <div className="flex items-baseline justify-between border-b border-gray-200 pb-6 pt-3">
 
-                            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-gray-900">6 Products Found</h1>
+                            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-gray-900">{ProductsData?.length} Products Found</h1>
 
                             <div className="flex items-center">
 
@@ -167,6 +221,7 @@ export default function FilterPage() {
                             <h2 id="products-heading" className="sr-only">
                                 Products
                             </h2>
+
 
                             <div className="grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-5">
 
@@ -199,7 +254,8 @@ export default function FilterPage() {
                                                         <div key={option.value} className="flex items-center">
                                                             <input
                                                                 defaultValue={option.value}
-                                                                defaultChecked={option.checked}
+                                                                onChange={(e) => { UpdateKey(e.target.value) }}
+                                                                checked={FilterData?.includes(option.value)}
                                                                 id={`filter-${section.id}-${optionIdx}`}
                                                                 name={`${section.id}[]`}
                                                                 type="checkbox"
@@ -225,88 +281,129 @@ export default function FilterPage() {
                                 {/* Product grid */}
                                 <div className="lg:col-span-4 sm:px-4 flex sm:block justify-center">
 
-                                    <section className='grid sm:grid-cols-4 grid-cols-1 gap-y-4'>
-                                        {
-
-                                            Array.from({ length: 8 }).map(() => (
-
-                                                <Link to={'/pro'}>
-
-                                                    <div className="group relative w-full sm:max-w-64 sm:me-7 border p-3 hover:shadow-lg">
-
-                                                        <div className="relative aspect-h-1 aspect-w-1 w-full overflow-hidden bg-white lg:aspect-none group-hover:opacity-85 lg:h-[13rem]">
-
-                                                            <div className="badge-shimmer absolute top-2 left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
-                                                                Trending Now
-                                                            </div>
 
 
-                                                            {/* Image */}
-                                                            <img
-                                                                alt="img"
-                                                                src="https://admin.oxygendigitalshop.com/pub/media//catalog/product/w/e/web_banners-04_2_3.jpg"
-                                                                className="w-auto h-auto object-contain"
-                                                                loading='lazy'
-                                                            />
+
+                                    {
+
+                                        isLoading || isError ?
 
 
-                                                        </div>
+                                            <MainLoader />
 
 
-                                                        <div className="flex flex-col justify-between">
-
-                                                            <div>
-
-                                                                <h3 className="text-sm text-gray-700 text-center">
+                                            :
 
 
-                                                                    Oxview LED TV Ox32hdsgtvb1sw 32" HD smart Google LED TV with 2-year warranty
+                                            ProductsData?.length > 0 ?
+
+                                                <section className='grid sm:grid-cols-4 grid-cols-1 gap-y-4'>
+
+                                                    {ProductsData?.map((item: any, index: number) => (
+
+                                                        <a key={index}>
+
+                                                            <div className="group relative w-full sm:max-w-64 sm:me-7 border p-3 hover:shadow-lg">
+
+                                                                <div className="relative aspect-h-1 aspect-w-1 w-full overflow-hidden bg-white lg:aspect-none group-hover:opacity-85 lg:h-[13rem]">
+
+                                                                    {
+
+                                                                        item?.trending &&
+
+                                                                        <div className="badge-shimmer absolute top-2  left-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded">
+                                                                            Trending Now
+                                                                        </div>
 
 
-                                                                </h3>
-
-                                                            </div>
+                                                                    }
 
 
-                                                            <div className="flex items-center justify-center p-2">
+                                                                    {
 
-                                                                <p className="text-xl font-medium text-gray-900 text-center me-3">₹35,000</p>
-                                                                <p className="text-sm font-medium text-gray-400  text-center  line-through">₹40,000</p>
+                                                                        item?.offer_status &&
 
-                                                            </div>
+                                                                        <div className="relative">
+                                                                            <div className="absolute -top-0 left-60 sm:left-44 bg-red-600 text-white text-xs font-bold w-12 h-12 rounded-full flex items-center justify-center text-center">
+                                                                                {item?.offer_status ? `${item.offer_percentage}% OFF` : " "}
 
-                                                            <div className="w-full flex items-center justify-center">
+                                                                            </div>
+                                                                        </div>
+
+                                                                    }
+
+                                                                    {/* Image */}
+                                                                    <img
+                                                                        alt="img"
+                                                                        src={item?.image}
+                                                                        className="w-auto h-auto object-contain"
+                                                                        loading='lazy'
+                                                                    />
 
 
-                                                                <div className=" bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">
-                                                                    In Stock
                                                                 </div>
 
+
+                                                                <div className="flex flex-col justify-between">
+
+                                                                    <div>
+                                                                        {/* Name of the product */}
+                                                                        <h3 className="text-sm text-gray-700 text-center">
+
+
+                                                                            {item?.product}
+
+
+                                                                        </h3>
+
+                                                                    </div>
+
+                                                                    {/* Price */}
+                                                                    <div className="flex items-center justify-center p-2">
+
+                                                                        <p className="text-xl font-medium text-gray-900 text-center me-3">₹{item?.offer_status ? item.offer_price : item.price}</p>
+                                                                        <p className="text-sm font-medium text-gray-400  text-center  line-through">{item?.offer_status ? `₹ ${item.price}` : " "}</p>
+
+                                                                    </div>
+
+                                                                    {/* Stock */}
+                                                                    <div className="w-full flex items-center justify-center">
+
+
+                                                                        <div className=" bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">
+                                                                            In Stock
+                                                                        </div>
+
+                                                                    </div>
+
+
+                                                                </div>
+
+
                                                             </div>
 
+                                                        </a>
 
-                                                        </div>
 
 
-                                                    </div>
 
-                                                </Link>
+                                                    ))
 
-                                            ))
+                                                    }
 
-                                        }
 
-                                    </section>
+
+                                                </section>
+
+                                                :
+
+                                                <div className='text-center text-7xl font-medium italic'>No Products Found<i className="fa-solid fa-ban"></i></div>
+
+                                    }
 
                                 </div>
 
-
-
-
                             </div>
-
-
-
 
                         </section>
 

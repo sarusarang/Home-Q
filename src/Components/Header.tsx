@@ -18,6 +18,7 @@ import {
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { Search, ShoppingBasket, ShoppingCart, UserRound } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import Filtertext from '@/Hooks/FilterText'
 
 
 
@@ -29,9 +30,11 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
 
-  // Cart Open and Close State
-  const [open, setOpen] = useState(false)
+  // // Cart Open and Close State
+  // const [open, setOpen] = useState(false)
 
+
+  const {UpdateKey} = Filtertext()
 
 
   const products = [
@@ -40,14 +43,14 @@ export default function Header() {
     { name: 'Laptops', href: '/filter', icon: "https://media.istockphoto.com/id/1485075537/vector/simple-computer-laptop-isolated-vector-illustration.jpg?s=612x612&w=0&k=20&c=arPfD6ixTwUr8LDXzAKf1FRYPjZSYkdLodenRzhm0dc=" },
     { name: 'Smart Watches', href: '/filter', icon: "https://media.istockphoto.com/id/474448312/vector/smart-watch-isolated-with-icons-on-white-background-vector-illustration.jpg?s=612x612&w=0&k=20&c=_DhvPUEedotC_iIuXCzAENUV_e3WSY4q8KE_weL0I2M=" },
     { name: 'Kitchen Appliances', href: '/filter', icon: "https://media.istockphoto.com/id/1403870044/vector/group-of-household-appliances-with-red-gift-ribbon-and-bow-refrigerator-microwave-tv-washing.jpg?s=612x612&w=0&k=20&c=FzrF-cHFx6oIpwYuT1PvGjCjhFTIUID4Nv8-_ZzhqYo=" },
-    { name: 'Washing Machines', href: '/filter', icon: "https://img.freepik.com/premium-vector/illustration-washing-machine-with-piece-bread-middle_895122-1501.jpg" },
-    { name: 'Televisions', href: '/filter', icon: "https://media.istockphoto.com/id/1395191574/photo/black-led-tv-television-screen-blank-isolated.jpg?s=612x612&w=0&k=20&c=ps14JZJh0ebkINcbQyHFsR1J5EC7ozkj_WO7Fh_9IOI=" },
-    { name: 'Home Appliences', href: '/filter', icon: "https://media.istockphoto.com/id/1211554164/photo/3d-render-of-home-appliances-collection-set.jpg?s=612x612&w=0&k=20&c=blm3IyPyZo5ElWLOjI-hFMG-NrKQ0G76JpWGyNttF8s=" },
+    { name: 'WASHING MACHINE', href: '/filter', icon: "https://img.freepik.com/premium-vector/illustration-washing-machine-with-piece-bread-middle_895122-1501.jpg" },
+    { name: 'Tv', href: '/filter', icon: "https://media.istockphoto.com/id/1395191574/photo/black-led-tv-television-screen-blank-isolated.jpg?s=612x612&w=0&k=20&c=ps14JZJh0ebkINcbQyHFsR1J5EC7ozkj_WO7Fh_9IOI=" },
+    { name: 'Home Appliances', href: '/filter', icon: "https://media.istockphoto.com/id/1211554164/photo/3d-render-of-home-appliances-collection-set.jpg?s=612x612&w=0&k=20&c=blm3IyPyZo5ElWLOjI-hFMG-NrKQ0G76JpWGyNttF8s=" },
     { name: 'Mobiles', href: '/filter', icon: "https://www.bigcmobiles.com/media/catalog/product/cache/6f935541fc7266f00577560114fa3a98/s/t/starlight_1.jpg" },
     { name: 'Refrigerator', href: '/filter', icon: "https://media.istockphoto.com/id/842160124/photo/refrigerator-with-fruits-and-vegetables.jpg?s=612x612&w=0&k=20&c=j0W4TPOevBpp3mS6_X2FHV1uWVl3fcfdGAt2X3l8XzE=" },
-    { name: 'Air Conditioner', href: '/filter', icon: "https://www.hdbfs.com/sites/default/files/2022-04/Blog-Banner-Beat-The-Summer-Heat-With-The-Top-ACs-7_1.jpg" },
+    { name: 'AC', href: '/filter', icon: "https://www.hdbfs.com/sites/default/files/2022-04/Blog-Banner-Beat-The-Summer-Heat-With-The-Top-ACs-7_1.jpg" },
     { name: 'Tablets', href: '/filter', icon: "https://www.jiomart.com/images/product/original/492573487/lenovo-tab-k10-26-16-cm-10-3-inch-tablet-4-gb-ram-64-gb-abyss-blue-tb-x6c6x-digital-o492573487-p590910745-0-202111270119.jpeg?im=Resize=(420,420)" },
-    { name: 'Printer & Scanners', href: '/filter', icon: "https://5.imimg.com/data5/SELLER/Default/2022/4/RP/ZN/OS/137370792/epson-workforce-wf-2830-all-in-one-wireless-color-printer-with-scanner-copier-and-fax.jpg" },
+    { name: 'Printers & Scanners', href: '/filter', icon: "https://5.imimg.com/data5/SELLER/Default/2022/4/RP/ZN/OS/137370792/epson-workforce-wf-2830-all-in-one-wireless-color-printer-with-scanner-copier-and-fax.jpg" },
 
   ]
 
@@ -111,11 +114,12 @@ export default function Header() {
               >
                 <div className="p-4  grid grid-cols-4">
 
-                  {products.map((item) => (
+                  {products.map((item,index) => (
 
                     <div
-                      key={item.name}
+                      key={index}
                       className="group relative flex items-center gap-x-6 rounded-lg p-4 text-sm/6 hover:bg-gray-50"
+
                     >
 
                       <div className='flex items-center justify-center gap-5'>
@@ -125,7 +129,7 @@ export default function Header() {
                         </div>
 
                         <div className="flex-auto">
-                          <Link to={item.href} className="block font-semibold text-gray-900">
+                          <Link to={item.href} onClick={()=>{UpdateKey(item.name)}}  className="block font-semibold text-gray-900">
                             {item.name}
                             <span className="absolute inset-0" />
                           </Link>
@@ -168,10 +172,10 @@ export default function Header() {
 
             </Link>
 
-            <Link to={'/'} className="relative text-sm/6 font-semibold text-gray-900 me-7" onClick={() => { setOpen(true) }}>
+            <Link to={'/'} className="relative text-sm/6 font-semibold text-gray-900 me-7" >
               <ShoppingCart size={22} />
               <span className="absolute -top-3 -right-3 bg-transparent text-black text-xs rounded-full w-5 h-5 flex items-center justify-center font-medium">
-                {2} 
+                {0} 
               </span>
             </Link>
 
@@ -243,12 +247,12 @@ export default function Header() {
 
 
                     <DisclosurePanel className="mt-2 space-y-2">
-                      {[...products].map((item) => (
+                      {[...products].map((item,index) => (
 
-                        <div className='flex items-center justify-start pt-1'>
+                        <div className='flex items-center justify-start pt-1' key={index}>
 
                           <DisclosureButton
-                            key={item.name}
+                            key={index}
                             as="a"
                            
                             className="block rounded-lg py-2 pl-6 pr-3 text-sm/7 font-semibold text-gray-900 hover:bg-gray-50"
@@ -307,7 +311,7 @@ export default function Header() {
 
                   </Link>
 
-                  <Link to={'/'} className="text-sm/6 font-semibold text-gray-900 me-7 flex" onClick={() => { setMobileMenuOpen(false), setOpen(true) }}>
+                  <Link to={'/'} className="text-sm/6 font-semibold text-gray-900 me-7 flex" onClick={() => { setMobileMenuOpen(false)}}>
 
                     Cart <ShoppingCart size={22} />
 
@@ -336,7 +340,7 @@ export default function Header() {
         </Dialog>
 
 
-        <Cart open={open} setOpen={setOpen} />
+        {/* <Cart open={open} setOpen={setOpen} /> */}
 
       </header>
 

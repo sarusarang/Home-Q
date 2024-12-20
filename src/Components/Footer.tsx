@@ -11,7 +11,7 @@ export default function Footer() {
       label: "Links",
       items: [
         {
-          href: 'javascript:void()',
+          href: '',
           name: 'Home'
         },
         {
@@ -23,7 +23,7 @@ export default function Footer() {
           name: 'Contact Us'
         },
         {
-          href: 'javascript:void()',
+          href: '',
           name: 'Careers'
         },
       ],

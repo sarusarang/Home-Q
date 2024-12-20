@@ -1,45 +1,16 @@
 import { useEffect, useState } from "react";
 import { IoIosSearch } from "react-icons/io";
 import { GoLinkExternal } from "react-icons/go";
+import { Products } from "@/Hooks/Products";
 
 export default function SearchProducts() {
 
 
-    const productsData = [
-        {
-            id: 1,
-            name: "Apple iPhone 14 Pro, LTPO Super Retina XDR OLED 6.1",
-            image: "https://i.ibb.co/d4jgmFW/01.png",
-            productLink: ""
-        },
-        {
-            id: 2,
-            name: "Mobile Phone Nokia 8210, Dual SIM, 4G",
-            image: "https://i.ibb.co/fCpcnhM/02.png",
-            productLink: ""
-        },
-        {
-            id: 3,
-            name: "SONY SRSXV900, Wireless Party Speaker, MEGA BASS",
-            image: "https://i.ibb.co/2dYkwd3/03-1.png",
-            productLink: ""
-        },
-        {
-            id: 4,
-            name: "Headphones, Noise cancelling, Bluetooth 5.0",
-            image: "https://i.ibb.co/f8xPk0G/04-1.png",
-            productLink: ""
-        },
-        {
-            id: 5,
-            name: "D-SLR Canon EOS R10, 4k, DIGIC X, RF-S 18-45mm",
-            image: "https://i.ibb.co/dg7FmKY/05-1.png",
-            productLink: ""
-        },
-    ]
+    // Product Data
+    const { data } = Products()
 
 
-    const [filteredData, setFilteredData] = useState(productsData)
+    const [filteredData, setFilteredData] = useState(data)
     const [inputText, setInputText] = useState("")
     const [inputFocus, setInputFocus] = useState(true)
 
@@ -47,11 +18,11 @@ export default function SearchProducts() {
 
     useEffect(() => {
 
-        const filtered = productsData?.filter((product) => {
+        const filtered = data?.filter((product: any) => {
             if (inputText === "") {
-                return productsData
+                return data
             } else {
-                return product?.name.toLowerCase().includes(inputText.toLowerCase())
+                return product?.product.toLowerCase().includes(inputText.toLowerCase())
             }
         })
 
@@ -90,17 +61,23 @@ export default function SearchProducts() {
                         className={`${inputFocus ? "opacity-100 h-auto translate-y-0 mt-2" : "translate-y-[-10px] opacity-0 h-0"} product_search_bar bg-white boxShadow w-full transition-all duration-500 overflow-hidden flex flex-col rounded-md`}>
 
                         {
-                            filteredData?.map((product) => (
+                            filteredData?.map((product: any) => (
 
                                 <div key={product?.id}
+
                                     className="flex items-center justify-between w-full px-6 py-4 hover:bg-gray-50 cursor-pointer rounded-md">
-                                    <div className="flex items-center gap-[10px]">
-                                        <img src={product?.image}
-                                            alt="product/image"
-                                            loading="lazy"
-                                            className="w-[30px] h-[30px] object-cover" />
-                                        <h1 className="text-[0.9rem] sm:text-[1.1rem] text-gray-700 font-[400]">{truncate(product?.name, 60)}</h1>
-                                    </div>
+
+                                    <a href="">
+
+                                        <div className="flex items-center gap-[10px]">
+                                            <img src={product?.image}
+                                                alt="product/image"
+                                                loading="lazy"
+                                                className="w-[30px] h-[30px] object-cover" />
+                                            <h1 className="text-[0.9rem] sm:text-[1.1rem] text-gray-700 font-[400]">{truncate(product?.product, 60)}</h1>
+                                        </div>
+
+                                    </a>
 
                                     <GoLinkExternal className="text-[1.3rem] text-gray-400" />
 
