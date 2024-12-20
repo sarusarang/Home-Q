@@ -34,8 +34,6 @@ export default function FilterPage() {
     // Product Datas
     const { data, isError, isLoading, isSuccess } = Products()
 
-    console.log(data);
-
 
     interface Option {
         value: string;
