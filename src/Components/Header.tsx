@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import Cart from '@/Pages/Cart'
 import {
   Dialog,
   DialogPanel,
